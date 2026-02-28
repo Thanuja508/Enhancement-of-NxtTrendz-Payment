@@ -12,7 +12,8 @@ const CartSummary = () => {
   return (
     <CartContext.Consumer>
       {value => {
-        const {cartList, removeAllCartItems} = value
+        const {cartList} = value
+        const removeAllCartItems = value.removeAllCartItems || (() => {})
 
         const total = cartList.reduce(
           (acc, each) => acc + each.price * each.quantity,
